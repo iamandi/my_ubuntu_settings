@@ -52,9 +52,6 @@ alias a:qretry='php artisan queue:retry'
 alias a:qsubscribe='php artisan queue:subscribe'
 alias a:qwork='php artisan queue:work'
 
-# session
-alias a:stable='php artisan session:table'
-
 # view
 alias a:vpub='php artisan view:publish'
 

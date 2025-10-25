@@ -36,11 +36,6 @@ function _tmux_complete_client() {
     local cur="${1}"
     COMPREPLY=( ${COMPREPLY[@]:-} $(compgen -W "$(tmux -q list-clients 2>/dev/null | cut -f 1 -d ':')" -- "${cur}") )
 }
-function _tmux_complete_session() {
-    local IFS=$'\n'
-    local cur="${1}"
-    COMPREPLY=( ${COMPREPLY[@]:-} $(compgen -W "$(tmux -q list-sessions 2>/dev/null | cut -f 1 -d ':')" -- "${cur}") )
-}
 function _tmux_complete_window() {
     local IFS=$'\n'
     local cur="${1}"
@@ -105,11 +100,6 @@ _tmux() {
         COMPREPLY=( ${COMPREPLY[@]:-} $(compgen -W "$(tmux start-server \; list-commands | cut -d' ' -f1)" -- "${cur}") )
     else
         case ${cmd} in
-            attach-session|attach)
-            case "$prev" in
-                -t) _tmux_complete_session "${cur}" ;;
-                *) options="-t -d" ;;
-            esac ;;
             detach-client|detach)
             case "$prev" in
                 -t) _tmux_complete_client "${cur}" ;;
@@ -120,40 +110,12 @@ _tmux() {
                 -t) _tmux_complete_client "${cur}" ;;
                 *) options="-t" ;;
             esac ;;
-            lock-session|locks)
-            case "$prev" in
-                -t) _tmux_complete_session "${cur}" ;;
-                *) options="-t -d" ;;
-            esac ;;
-            new-session|new)
-            case "$prev" in
-                -t) _tmux_complete_session "${cur}" ;;
-                -[n|d|s]) options="-d -n -s -t --" ;;
-                *)
-                if [[ ${COMP_WORDS[option_index]} == -- ]]; then
-                    _command_offset ${option_index}
-                else
-                    options="-d -n -s -t --"
-                fi
-                ;;
-            esac
-            ;;
             refresh-client|refresh)
             case "$prev" in
                 -t) _tmux_complete_client "${cur}" ;;
                 *) options="-t" ;;
             esac ;;
-            rename-session|rename)
-            case "$prev" in
-                -t) _tmux_complete_session "${cur}" ;;
-                *) options="-t" ;;
-            esac ;;
             source-file|source) _tmux_filedir ;;
-            has-session|has|kill-session)
-            case "$prev" in
-                -t) _tmux_complete_session "${cur}" ;;
-                *) options="-t" ;;
-            esac ;;
             suspend-client|suspendc)
             case "$prev" in
                 -t) _tmux_complete_client "${cur}" ;;
@@ -162,8 +124,7 @@ _tmux() {
             switch-client|switchc)
             case "$prev" in
                 -c) _tmux_complete_client "${cur}" ;;
-                -t) _tmux_complete_session "${cur}" ;;
-                *) options="-l -n -p -c -t" ;;
+                *) options="-l -n -p -c" ;;
             esac ;;
 
             send-keys|send)

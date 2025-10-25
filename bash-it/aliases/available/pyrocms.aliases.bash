@@ -129,9 +129,6 @@ alias a:sc:r="php artisan schedule:run"          # Run the scheduled commands
 alias a:su:fl="php artisan scout:flush"          # Flush all of the model's records from the index
 alias a:su:im="php artisan scout:import"         # Import the given model into the search index
 
-# session
-alias a:se:tb="php artisan session:table"        # Create a migration for the session database table
-
 # storage
 alias a:sg:l="php artisan storage:link"          # Create a symbolic link from "public/storage" to "storage/app/public"
 
